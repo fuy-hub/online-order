@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#2c6e5b">
+  <title>線上點餐｜巷口飯桌</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip" href="#cart">跳到你點的餐</a>
+
+  <div class="layout">
+    <div class="sheet">
+      <header class="masthead">
+        <h1 translate="no">巷口飯桌</h1>
+        <p>劃好單送出，到店報號碼取餐。</p>
+      </header>
+      <p class="last" id="last" hidden>你的取餐號碼 <strong id="last-number"></strong> <span id="last-time"></span> 下單</p>
+      <nav class="tabs" id="tabs" aria-label="菜單分類"></nav>
+      <main id="menu" tabindex="-1" aria-label="菜單"></main>
+    </div>
+
+    <aside class="slip" id="cart" tabindex="-1" aria-labelledby="cart-title">
+      <div class="slip-head">
+        <h2 id="cart-title">你點的</h2>
+        <button type="button" class="link" id="clear" hidden>全部清除</button>
+        <button type="button" class="link" id="undo" hidden>復原剛才清除的</button>
+      </div>
+
+      <p class="empty" id="empty">還沒有點餐。在菜單上按「加入」，這裡會列出品項和金額。</p>
+      <ul class="lines" id="lines"></ul>
+
+      <div class="total">
+        <span>總計 <span id="count">0 份</span></span>
+        <strong id="total">$0</strong>
+      </div>
+
+      <form id="form" novalidate>
+        <div class="field">
+          <label for="name">取餐人姓名</label>
+          <input id="name" name="name" autocomplete="name" spellcheck="false" maxlength="20" required aria-describedby="name-error">
+          <p class="error" id="name-error" aria-live="polite"></p>
+        </div>
+        <div class="field">
+          <label for="phone">聯絡電話</label>
+          <input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="15" required aria-describedby="phone-hint phone-error">
+          <p class="hint" id="phone-hint">例如 0912-345-678</p>
+          <p class="error" id="phone-error" aria-live="polite"></p>
+        </div>
+        <p class="error" id="form-error" role="alert" hidden></p>
+        <button type="submit" class="submit" id="submit" disabled>提交訂單</button>
+      </form>
+    </aside>
+  </div>
+
+  <a class="cart-bar" id="cart-bar" href="#cart" hidden>
+    <span id="bar-count"></span><span>看你點的</span><strong id="bar-total"></strong>
+  </a>
+
+  <p class="sr-only" id="status" role="status" aria-atomic="true"></p>
+
+  <dialog id="done" aria-labelledby="done-title">
+    <h2 id="done-title">下單成功</h2>
+    <p class="ticket-label">你的取餐號碼</p>
+    <p class="ticket" id="ticket"></p>
+    <p class="wait">請稍候，並留意現場叫號。</p>
+    <p class="summary" id="summary"></p>
+    <button type="button" class="submit" id="close" autofocus>完成</button>
+  </dialog>
+
+  <noscript><p>請開啟 JavaScript 才能點餐。</p></noscript>
+  <script src="menu.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
